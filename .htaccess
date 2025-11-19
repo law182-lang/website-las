@@ -1,0 +1,11 @@
+# Disable directory listing by default
+Options -Indexes
+
+# Block access to composer artifacts and vendor directory
+<FilesMatch "^(composer\.(json|lock|phar)|composer-setup\.php|Composer-Setup\.exe)$">
+    Require all denied
+</FilesMatch>
+
+# Deny vendor dir via rewrite (no <Directory> in .htaccess)
+RewriteEngine On
+RewriteRule ^vendor/ - [F,L]
