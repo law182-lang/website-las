@@ -1,0 +1,40 @@
+@startuml
+title Activity Diagram - Histori & Laporan (Bahasa Sederhana)
+
+partition "Admin" {
+  start
+  :Masuk ke panel admin;
+  :Pilih menu \"Histori & Laporan\";
+}
+
+partition "Halaman Histori\n(admin_history.php)" {
+  :Terima filter seperti tanggal,\nstatus, atau kata kunci;
+  :Ambil pesanan yang sudah selesai\nberdasarkan filter tersebut;
+  :Tampilkan tabel histori\npada layar;
+}
+
+partition "Admin" {
+  :Mengubah filter bila perlu;
+  :Menekan tombol \"Terapkan\";
+}
+
+partition "Halaman Histori\n(admin_history.php)" {
+  :Memuat ulang data\nsesuai filter terbaru;
+}
+
+partition "Admin" {
+  :Memilih tombol Export PDF\natau Export Excel;
+}
+
+partition "Skrip Export\n(PDF/Excel)" {
+  :Menerima filter yang sama;
+  :Mengambil ulang data pesanan\nsesuai kebutuhan;
+  :Menyusun file laporan\n(PDF atau Excel);
+}
+
+partition "Admin" {
+  :Mengunduh file laporan\nuntuk disimpan atau dibagikan;
+  stop
+}
+
+@enduml

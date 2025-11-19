@@ -1,0 +1,58 @@
+@startuml
+title Activity Diagram - Chat Admin Side (Bahasa Sederhana)
+
+partition "Admin" {
+  start
+  :Masuk ke panel admin;
+  :Buka menu chat\nuntuk melihat pesan masuk;
+}
+
+partition "Panel Chat Admin\n(admin_chat.php)" {
+  :Ambil daftar sesi chat\nberdasarkan aktivitas terakhir;
+  :Tampilkan nama user\nbeserta tanda pesan belum dibaca;
+}
+
+partition "Admin" {
+  :Pilih salah satu user\nuntuk membuka percakapan;
+}
+
+partition "Panel Chat Admin\n(chat/fetch_messages.php)" {
+  :Meminta riwayat pesan\nberdasarkan session_id;
+}
+
+partition "Basis Data\n(chat_messages)" {
+  :Mengembalikan pesan\nurut waktu;
+}
+
+partition "Panel Chat Admin" {
+  :Menampilkan percakapan\nkepada admin;
+}
+
+partition "Admin" {
+  :Mengetik balasan;
+  :Menekan tombol \"Kirim\";
+}
+
+partition "Pengirim Pesan Admin\n(chat/send_message.php)" {
+  :Terima isi pesan,\nsession_id, dan token;
+  :Pastikan pengirim memang admin;
+}
+
+partition "Basis Data\n(chat_messages)" {
+  :Simpan pesan baru\nsebagai kiriman admin;
+}
+
+partition "Penanda Pesan Terbaca\n(chat/update_read_status.php)" {
+  :Menandai pesan user\npada sesi ini sudah dibaca;
+}
+
+partition "Basis Data\n(chat_messages)" {
+  :Perbarui kolom read_by_admin\nmenjadi true untuk pesan user;
+}
+
+partition "Admin" {
+  :Melihat indikator pesan\nberubah dari belum dibaca menjadi dibaca;
+  stop
+}
+
+@enduml

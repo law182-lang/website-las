@@ -1,0 +1,31 @@
+@startuml
+title Activity Diagram - Jasa & Bahan Baku (User Side - Bahasa Sederhana)
+
+partition "Pengguna" {
+  start
+  :Masuk ke sistem;
+  :Buka katalog jasa\nmelalui menu produk;
+}
+
+partition "Halaman Katalog\n(index.php)" {
+  :Mengambil daftar jasa dan\nkisaran harga tiap bahan;
+  :Menampilkan kartu jasa\ndengan estimasi biaya awal;
+}
+
+partition "Pengguna" {
+  :Memilih salah satu jasa\nuntuk dipelajari lebih lanjut;
+}
+
+partition "Halaman Detail\n(detail_produk.php)" {
+  :Mengambil informasi jasa\ndan daftar bahan beserta harga;
+  :Menampilkan form untuk memasukkan\nukuran/jumlah;
+  :Script di halaman menghitung\nestimasi otomatis;
+}
+
+partition "Pengguna" {
+  :Mengganti pilihan bahan\n(Besi, Aluminium, dst);
+  :Melihat estimasi berubah\nsesuai bahan dan ukuran;
+  stop
+}
+
+@enduml

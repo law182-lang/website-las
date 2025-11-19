@@ -1,0 +1,43 @@
+@startuml
+title Activity Diagram - User Membuat Pesanan (Bahasa Sederhana)
+
+partition "Pengguna" {
+  start
+  :Masuk ke dashboard;
+  :Buka menu Produk untuk\nmelihat daftar jasa;
+  :Pilih layanan yang diinginkan;
+}
+
+partition "Halaman Produk\n(index.php, detail_produk.php)" {
+  :Tampilkan daftar jasa dan\nkisaran harga bahan;
+  :Saat detail dibuka,\ntunjukkan info layanan\ndan pilihan material;
+  :Script kecil menghitung\nperkiraan biaya otomatis;
+}
+
+partition "Pengguna" {
+  :Masukkan ukuran atau jumlah;\nPilih bahan yang pas;
+  :Tekan tombol \"Pesan / Lanjut Checkout\";
+}
+
+partition "Halaman Checkout\n(checkout.php)" {
+  :Terima data pesanan\nbeserta token keamanan;
+  :Periksa kelengkapan isian;
+  :Hitung total harga\nsesuai aturan bahan;
+  :Siapkan data pesanan\nberstatus \"Menunggu DP\";
+}
+
+partition "Basis Data\n(MySQL)" {
+  :Simpan pesanan baru\ndengan status \"Menunggu DP\";
+}
+
+partition "Halaman Checkout\n(checkout.php)" {
+  :Ambil nomor pesanan\nhasil penyimpanan;
+  :Arahkan pengguna ke\nhalaman ringkasan pesanan;
+}
+
+partition "Pengguna" {
+  :Melihat detail pesanan\ndan form unggah bukti DP;
+  stop
+}
+
+@enduml

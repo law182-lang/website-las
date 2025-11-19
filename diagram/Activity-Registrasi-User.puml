@@ -1,0 +1,41 @@
+@startuml
+title Activity Diagram - Registrasi User (Bahasa Sederhana)
+
+partition "Pengguna" {
+  start
+  :Buka halaman daftar;
+  :Isi semua kolom\n(nama pengguna, kata sandi,\nulang sandi, kontak);
+  :Tekan tombol "Daftar";
+}
+
+partition "Sistem Website\n(register.php)" {
+  :Terima data dari form;
+  :Cek token keamanan;
+  :Pastikan semua kolom terisi;
+  :Yakinkan kata sandi\ndengan konfirmasi sama;
+
+  if (Ada data yang salah?) then (Ya)
+    :Beritahu pengguna\ndengan pesan sederhana;
+    :Tampilkan lagi form\ndengan catatan kesalahan;
+    stop
+  else (Tidak)
+    :Ubah kata sandi jadi\nbentuk terenkripsi;
+    :Siapkan penyimpanan\nakun baru;
+  endif
+}
+
+partition "Basis Data\n(MySQL)" {
+  :Simpan akun baru\nke tabel users;
+}
+
+partition "Sistem Website\n(register.php)" {
+  :Kirim pesan sukses;
+  :Arahkan pengguna\nke halaman login;
+}
+
+partition "Pengguna" {
+  :Membuka halaman login\nuntuk mulai mencoba masuk;
+  stop
+}
+
+@enduml

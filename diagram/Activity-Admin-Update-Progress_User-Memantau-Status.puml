@@ -1,0 +1,60 @@
+@startuml
+title Activity Diagram - Update Progress & Pantau Status (Bahasa Sederhana)
+
+partition "Admin" {
+  start
+  :Masuk ke panel admin;
+  :Buka halaman pesanan berjalan;
+}
+
+partition "Halaman Admin\n(pesanan berjalan)" {
+  :Ambil daftar pesanan\nberstatus \"Dalam Proses\";
+  :Tampilkan tabel dengan\nkolom persentase progress;
+}
+
+partition "Admin" {
+  :Isi angka progress baru\n(0 sampai 100);
+  :Klik tombol \"Update Progress\";
+}
+
+partition "Pemroses Progress" {
+  :Terima data order_id,\nprogress, dan token;
+  :Pastikan permintaan\nberasal dari admin;
+  :Cek bahwa angka\nmasih di rentang wajar;
+}
+
+partition "Basis Data\n(pesanan)" {
+  :Perbarui progress pesanan\nsesuai angka terbaru;
+}
+
+partition "Pemroses Progress" {
+  if (Progress sudah 100%?) then (Ya)
+    :Ubah status pesanan\nmenjadi \"Selesai\";
+  else (Belum)
+    :Biarkan status tetap\n\"Dalam Proses\";
+  endif
+}
+
+partition "Basis Data\n(pesanan)" {
+  :Jalankan update status\njika dibutuhkan;
+}
+
+partition "Admin" {
+  :Melihat tabel pesanan\nsudah memakai data terbaru;
+}
+
+partition "User" {
+  :Masuk ke halaman pesanan\npada dashboard user;
+}
+
+partition "Halaman User\n(index.php?view=pesanan)" {
+  :Ambil daftar pesanan milik user\nbeserta status & progress;
+  :Tampilkan list dengan progress bar\nagar mudah dibaca;
+}
+
+partition "User" {
+  :Melihat perkembangan\nsetiap pesanan secara langsung;
+  stop
+}
+
+@enduml

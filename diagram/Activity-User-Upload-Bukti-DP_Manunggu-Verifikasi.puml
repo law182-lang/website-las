@@ -1,0 +1,46 @@
+@startuml
+title Activity Diagram - Upload Bukti DP (Bahasa Sederhana)
+
+partition "Pengguna" {
+  start
+  :Buka halaman checkout\nuntuk pesanan miliknya;
+  :Baca ringkasan pesanan;
+  :Pilih file bukti transfer DP;
+  :Tekan tombol \"Upload / Konfirmasi Pembayaran\";
+}
+
+partition "Halaman Checkout\n(checkout.php)" {
+  :Terima data pesanan,\nfile bukti, dan token;
+  :Pastikan permintaan datang\ndari pemilik pesanan;
+  :Cek ukuran dan jenis file\nsesuai aturan;
+}
+
+partition "Halaman Checkout\n(validasi file)" {
+  if (File bermasalah?) then (Ya)
+    :Berikan pesan jelas\nmisal format/ukuran salah;
+    :Tampilkan lagi halaman checkout;
+    stop
+  else (Tidak)
+    :Buat nama file acak\nuntuk penyimpanan;
+  endif
+}
+
+partition "Folder Upload\n(uploads/bukti_dp)" {
+  :Simpan file ke folder bukti DP;
+}
+
+partition "Basis Data\n(MySQL)" {
+  :Perbarui pesanan dengan\nlokasi file dan status\n\"Menunggu Verifikasi\";
+}
+
+partition "Halaman Checkout\n(checkout.php)" {
+  :Tampilkan pesan sukses\nbahwa bukti diterima;
+  :Perlihatkan status baru\n\"Menunggu Verifikasi\";
+}
+
+partition "Pengguna" {
+  :Melihat status pesanan\nsudah menunggu pengecekan;
+  stop
+}
+
+@enduml

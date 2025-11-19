@@ -1,0 +1,59 @@
+@startuml
+title Activity Diagram - Chat User Side (Bahasa Sederhana)
+
+partition "Pengguna" {
+  start
+  :Masuk ke dashboard user;
+  :Klik tombol atau ikon Chat;
+}
+
+partition "Widget Chat\n(partials/chat_widget.php)" {
+  :Tampilkan panel chat;
+  :Pastikan sesi chat user\nsudah tersedia;
+}
+
+partition "Basis Data\n(chat_sessions)" {
+  :Cek apakah user\nsudah punya sesi chat;
+  if (Belum?) then (Buat baru)
+    :Buat catatan chat_sessions\n(status \"open\");
+  else (Sudah)
+    :Perbarui waktu aktivitas\nsupaya tetap terpantau;
+  endif
+}
+
+partition "Widget Chat\n(chat/fetch_messages.php)" {
+  :Ambil riwayat pesan\nberdasarkan session_id;
+}
+
+partition "Basis Data\n(chat_messages)" {
+  :Kirim daftar pesan\nurut waktu;
+}
+
+partition "Widget Chat\n(script.js)" {
+  :Tampilkan pesan-pesan\nke layar pengguna;
+}
+
+partition "Pengguna" {
+  :Menulis pesan baru;
+  :Menekan tombol \"Kirim\";
+}
+
+partition "Endpoint Kirim Pesan\n(chat/send_message.php)" {
+  :Terima isi pesan\nbeserta token keamanan;
+  :Pastikan sesi chat cocok\ndengan pengguna;
+}
+
+partition "Basis Data\n(chat_messages)" {
+  :Simpan pesan dengan label\npengirim \"user\";
+}
+
+partition "Widget Chat\n(refresh/polling)" {
+  :Segarkan daftar pesan\nagar kiriman baru terlihat;
+}
+
+partition "Pengguna" {
+  :Melihat pesan yang baru saja\ndikirim muncul di layar;
+  stop
+}
+
+@enduml

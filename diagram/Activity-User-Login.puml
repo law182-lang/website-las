@@ -1,0 +1,46 @@
+@startuml
+title Activity Diagram - Login User (Bahasa Sederhana)
+
+partition "Pengguna" {
+  start
+  :Buka halaman login;
+  :Masukkan nama pengguna\ndan kata sandi;
+  :Tekan tombol "Login";
+}
+
+partition "Sistem Website\n(login.php)" {
+  :Terima data login;
+  :Cek token keamanan;
+  :Pastikan kolom tidak kosong;
+  :Cari akun di basis data\nberdasarkan nama pengguna;
+}
+
+partition "Basis Data\n(MySQL)" {
+  :Kembalikan data akun\njika ditemukan;
+}
+
+partition "Sistem Website\n(login.php)" {
+  if (Akun tidak ada?) then (Ya)
+    :Tampilkan pesan\n\"Nama pengguna/kata sandi salah\";
+    :Form login ditampilkan lagi;
+    stop
+  else (Tidak)
+    :Bandingkan kata sandi input\ndengan yang tersimpan;
+    if (Cocok?) then (Ya)
+      :Buat sesi baru demi keamanan;
+      :Simpan identitas user\ndi sesi (id, nama, role);
+      :Arahkan ke halaman\nutama pengguna;
+    else (Tidak)
+      :Beritahu bahwa data\nlogin tidak cocok;
+      :Form login tampil lagi;
+      stop
+    endif
+  endif
+}
+
+partition "Pengguna" {
+  :Melihat dashboard/index\nsetelah berhasil login;
+  stop
+}
+
+@enduml

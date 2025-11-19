@@ -1,0 +1,66 @@
+@startuml
+title Activity Diagram - Pengelolaan Jasa & Bahan Baku (Bahasa Sederhana)
+
+partition "Admin" {
+  start
+  :Masuk ke panel admin;
+  :Pilih tab \"Jasa & Harga Material\";
+}
+
+partition "Halaman Admin\n(modul jasa)" {
+  :Ambil daftar jasa\ndan harga bahan terkait;
+  :Tampilkan tabel jasa\nbeserta tombol tambah/edit/hapus;
+}
+
+partition "Admin" {
+  :Klik \"Tambah Jasa\";
+}
+
+partition "Form Jasa Baru" {
+  :Tampilkan kolom nama,\npenjelasan singkat,\ndan tipe harga;
+}
+
+partition "Admin" {
+  :Isi form dan kirim;
+}
+
+partition "Pemroses Form Jasa" {
+  :Terima data jasa baru\nbeserta token keamanan;
+}
+
+partition "Basis Data\n(jasa)" {
+  :Simpan jasa baru ke tabel;
+}
+
+partition "Halaman Admin\n(modul jasa)" {
+  :Kembali ke daftar jasa\ndengan data terbaru;
+}
+
+partition "Admin" {
+  :Pilih tombol \"Atur Harga Material\"\npada salah satu jasa;
+}
+
+partition "Halaman Harga Material" {
+  :Ambil daftar bahan\ndengan harga masing-masing;
+  :Tampilkan tabel misal Besi,\nAluminium, dsb beserta kolom harga;
+}
+
+partition "Admin" {
+  :Isi harga baru sesuai bahan;
+  :Tekan tombol \"Simpan\";
+}
+
+partition "Pemroses Harga Material" {
+  :Terima daftar harga baru\nbeserta token keamanan;
+}
+
+partition "Basis Data\n(material_prices)" {
+  :Perbarui nilai harga\nuntuk bahan yang diedit;
+}
+
+partition "Halaman Admin\n(modul jasa)" {
+  :Tampilkan pesan sukses\nbahwa jasa dan harga bahan\nsudah diperbarui;
+  stop
+}
+
+@enduml

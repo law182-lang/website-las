@@ -1,0 +1,52 @@
+@startuml
+title Activity Diagram - Admin Verifikasi / Tolak Pesanan (Bahasa Sederhana)
+
+partition "Admin" {
+  start
+  :Masuk ke panel admin;
+  :Buka menu pesanan yang menunggu;
+}
+
+partition "Halaman Admin\n(daftar pesanan)" {
+  :Ambil pesanan berstatus\n\"Menunggu DP\" atau \"Menunggu Verifikasi\";
+  :Tampilkan tabel beserta\npilihan tombol Verifikasi/Tolak;
+}
+
+partition "Admin" {
+  :Pilih pesanan yang\nperlu diputuskan;
+  :Tekan tombol sesuai keputusan;
+}
+
+partition "Pemroses Keputusan" {
+  :Terima order_id,\npilihan aksi, dan token;
+  :Pastikan pengirim adalah admin;
+  :Cek status pesanan terakhir\ndi basis data;
+}
+
+partition "Basis Data\n(pesanan)" {
+  :Mengirimkan status terkini;
+}
+
+partition "Pemroses Keputusan" {
+  if (Aksi = Verifikasi) then (Verifikasi)
+    :Ubah status menjadi\n\"Dalam Proses\" dan progress 0%;
+  else (Tolak)
+    :Ubah status menjadi\n\"Ditolak\";
+  endif
+}
+
+partition "Basis Data\n(pesanan)" {
+  :Simpan perubahan status;
+}
+
+partition "Halaman Admin\n(daftar pesanan)" {
+  :Menampilkan pesan sukses\nsesuai aksi;
+  :Memperbarui tabel pesanan;
+}
+
+partition "Admin" {
+  :Melihat status terbaru\npada daftar pesanan;
+  stop
+}
+
+@enduml

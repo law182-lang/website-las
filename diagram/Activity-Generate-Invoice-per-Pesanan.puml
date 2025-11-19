@@ -1,0 +1,29 @@
+@startuml
+title Activity Diagram - Generate Invoice per Pesanan (Bahasa Sederhana)
+
+partition "Admin / User" {
+  start
+  :Berada di halaman histori\natau detail pesanan;
+  :Tekan tombol \"Generate Invoice\";
+}
+
+partition "Halaman Invoice\n(generate_invoice.php)" {
+  :Terima permintaan dengan\nnomor pesanan dan token;
+  :Pastikan peminta memang\nberhak melihat pesanan itu;
+}
+
+partition "Basis Data\n(pesanan, jasa, users)" {
+  :Kirim informasi lengkap\npesanan, nama pelanggan,\ndan detail jasa;
+}
+
+partition "Halaman Invoice" {
+  :Susun isi invoice\n(no dokumen, identitas klien,\nitem, dimensi, total);
+  :Ubah tampilan ke bentuk PDF\nmenggunakan pustaka cetak;
+}
+
+partition "Admin / User" {
+  :Mengunduh atau membuka\ninvoice PDF sebagai bukti;
+  stop
+}
+
+@enduml
